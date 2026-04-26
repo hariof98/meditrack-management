@@ -1,0 +1,983 @@
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    font-size: 15px;
+    color: #222;
+}
+
+.container {
+    min-height: 100vh;
+}
+
+.route-error,
+.not-found {
+    max-width: 480px;
+    margin: 3rem auto;
+    padding: 1rem;
+}
+
+.route-error-title,
+.not-found-title {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+}
+
+.route-error-message,
+.not-found-path {
+    margin: 0 0 1rem;
+    word-break: break-all;
+}
+
+.not-found-path {
+    font-family: ui-monospace, monospace;
+    font-size: 0.9rem;
+}
+
+.muted {
+    color: #666;
+}
+
+.small {
+    font-size: 0.85rem;
+}
+
+.error {
+    color: #b00020;
+    margin: 0.5rem 0;
+}
+
+.login {
+    max-width: 320px;
+    margin: 3rem auto;
+    padding: 1rem;
+}
+
+.brand-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1;
+}
+
+.brand-wordmark__medi {
+    color: #16324f;
+}
+
+.brand-wordmark__track {
+    padding: 0.12rem 0.42rem 0.18rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0f766e, #1d4ed8);
+    color: #fff;
+    box-shadow: 0 6px 14px rgba(29, 78, 216, 0.18);
+}
+
+.brand-wordmark--login {
+    margin: 0 0 0.5rem;
+    font-size: 2rem;
+}
+
+.login form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.login label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+}
+
+.login input {
+    padding: 0.4rem 0.5rem;
+    border: 1px solid #ccc;
+    font: inherit;
+}
+
+.login button {
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 200px;
+    border-right: 1px solid #ccc;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    margin-bottom: 1rem;
+    font-size: 1.15rem;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    flex: 1;
+}
+
+.sidebar nav a {
+    color: #1565c0;
+    text-decoration: none;
+    padding: 0.35rem 0;
+}
+
+.sidebar nav a.active {
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.sidebar-footer {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.sidebar-footer button {
+    margin-top: 0.5rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.main {
+    flex: 1;
+    padding: 1rem 1.5rem;
+}
+
+.main h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+}
+
+/* patients (us-04–06) */
+.patient-page {
+    max-width: 640px;
+}
+
+.patient-page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.patient-page h2 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.btn-link {
+    color: #1565c0;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-link:hover {
+    text-decoration: underline;
+}
+
+.patient-search label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+}
+
+.patient-search input {
+    max-width: 28rem;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid #ccc;
+    font: inherit;
+}
+
+.patient-results {
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+}
+
+.patient-results li {
+    margin: 0.35rem 0;
+}
+
+.patient-results a {
+    color: #1565c0;
+}
+
+.patient-form {
+    margin-top: 1rem;
+}
+
+.patient-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1rem;
+}
+
+.patient-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+}
+
+.patient-field--full {
+    grid-column: 1 / -1;
+}
+
+.patient-field input,
+.patient-field select,
+.patient-field textarea {
+    padding: 0.4rem 0.5rem;
+    border: 1px solid #ccc;
+    font: inherit;
+}
+
+.field-error {
+    color: #b00020;
+    font-size: 0.8rem;
+}
+
+.patient-form-actions {
+    margin-top: 1rem;
+}
+
+.patient-form-actions button {
+    padding: 0.5rem 1rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.patient-form-actions button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.patient-dl {
+    margin: 1rem 0 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 1.5rem;
+}
+
+.patient-dl dt {
+    margin: 0;
+    font-weight: 600;
+    color: #444;
+}
+
+.patient-dl dd {
+    margin: 0;
+}
+
+@media (max-width: 560px) {
+    .patient-form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.patient-profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1rem 0 1.5rem;
+}
+
+.patient-page--profile {
+    max-width: 48rem;
+}
+
+.patient-tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 1rem 0 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.patient-tab {
+    padding: 0.45rem 0.85rem;
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    background: #f5f5f5;
+    color: #333;
+}
+
+.patient-tab--active {
+    background: #fff;
+    border-color: #e0e0e0;
+    font-weight: 600;
+    margin-bottom: -1px;
+    padding-bottom: 0.5rem;
+}
+
+.patient-tab-panels {
+    margin-top: 1rem;
+    min-height: 8rem;
+}
+
+.patient-tab-panels .visit-history {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+.patient-tab-panels .rx-patient-section {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
+.visit-saved-banner {
+    padding: 0.5rem 0.75rem;
+    background: #e8f5e9;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.visit-form textarea {
+    padding: 0.4rem 0.5rem;
+    border: 1px solid #ccc;
+    font: inherit;
+    width: 100%;
+    max-width: 36rem;
+    box-sizing: border-box;
+}
+
+.visit-history {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.visit-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.visit-history-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.visit-history-title {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.visit-history-empty {
+    margin: 0.5rem 0 0;
+}
+
+.visit-history-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.visit-history-item {
+    margin: 0 0 0.5rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+}
+
+.visit-history-item--focus {
+    border-color: #1565c0;
+    box-shadow: 0 0 0 2px rgba(21, 101, 192, 0.12);
+}
+
+.visit-history-summary {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr auto;
+    gap: 0.5rem 1rem;
+    align-items: start;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    font: inherit;
+    background: #fafafa;
+    border: none;
+    cursor: pointer;
+}
+
+.visit-history-summary:hover {
+    background: #f0f0f0;
+}
+
+.visit-history-date {
+    font-weight: 600;
+}
+
+.visit-history-doctor {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+@media (max-width: 600px) {
+    .visit-history-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .visit-history-actions {
+        justify-content: flex-start;
+    }
+
+    .visit-history-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+.visit-history-detail {
+    padding: 0.75rem 1rem;
+    border-top: 1px solid #e0e0e0;
+    background: #fff;
+    font-size: 0.9rem;
+}
+
+.visit-history-detail p {
+    margin: 0.35rem 0;
+}
+
+.visit-history-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+.visit-load-more {
+    margin-top: 0.75rem;
+    padding: 0.4rem 0.75rem;
+    font: inherit;
+    cursor: pointer;
+}
+
+.visits-all-list {
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+}
+
+.visits-all-list li {
+    margin: 0.35rem 0;
+}
+
+.visits-all-list a {
+    color: #1565c0;
+}
+
+/* prescriptions (us-10, us-12, us-13) */
+.rx-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.rx-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.rx-filters--small {
+    margin: 0.5rem 0;
+}
+
+.rx-filter {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid #ccc;
+    background: #fafafa;
+    cursor: pointer;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.rx-filter--active {
+    background: #e3f2fd;
+    border-color: #2196f3;
+    font-weight: 600;
+}
+
+.rx-table-wrap {
+    overflow-x: auto;
+    margin-top: 0.5rem;
+}
+
+.rx-table {
+    width: 100%;
+    min-width: 52rem;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.rx-table th,
+.rx-table td {
+    border: 1px solid #e0e0e0;
+    padding: 0.4rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.rx-table thead {
+    background: #f5f5f5;
+}
+
+.rx-badge {
+    display: inline-block;
+    padding: 0.15rem 0.45rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+}
+
+.rx-badge--active {
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+
+.rx-badge--expired {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.rx-badge--discontinued {
+    background: #fce4ec;
+    color: #880e4f;
+}
+
+.rx-patient-section {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.rx-patient-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.rx-patient-list {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+}
+
+.rx-patient-item {
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.rx-patient-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.35rem;
+}
+
+.header-action-btn {
+    font: inherit;
+    padding: 0.35rem 0.75rem;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    background: #fafafa;
+    border-radius: 4px;
+}
+
+.banner-dismiss {
+    margin-left: 0.75rem;
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    text-decoration: underline;
+    color: #1565c0;
+}
+
+/* allergies + prescription warnings (us-14–16) */
+.allergy-section {
+    margin: 0;
+}
+
+.allergy-form {
+    margin-top: 0.75rem;
+}
+
+.allergy-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+}
+
+.allergy-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    background: #fafafa;
+}
+
+.allergy-meta {
+    margin-top: 0.25rem;
+}
+
+.allergy-remove {
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: #b00020;
+    text-decoration: underline;
+}
+
+.allergy-remove:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.rx-allergy-panel {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.rx-allergy-panel--info {
+    background: #e3f2fd;
+    border: 1px solid #90caf9;
+}
+
+.rx-allergy-panel--warn {
+    background: #fff3e0;
+    border: 1px solid #ffb74d;
+}
+
+.rx-allergy-panel--block {
+    background: #ffebee;
+    border: 1px solid #e57373;
+}
+
+.rx-allergy-panel p {
+    margin: 0.5rem 0 0;
+}
+
+.rx-allergy-panel ul {
+    margin: 0.35rem 0 0;
+    padding-left: 1.25rem;
+}
+
+.rx-allergy-summary-list {
+    margin: 0.35rem 0 0;
+    padding-left: 1.25rem;
+}
+
+.rx-allergy-ack {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.rx-allergy-ack input {
+    margin-top: 0.2rem;
+}
+
+/* drug interaction modal (us-11) */
+.interaction-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.interaction-modal {
+    max-width: 32rem;
+    width: 100%;
+    max-height: min(90vh, 36rem);
+    overflow: auto;
+    padding: 1.25rem 1.5rem;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.interaction-modal-title {
+    margin: 0 0 0.5rem;
+    font-size: 1.15rem;
+}
+
+.interaction-modal-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+}
+
+.interaction-row {
+    margin-bottom: 0.75rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 6px;
+    border-left: 4px solid #999;
+    background: #fafafa;
+}
+
+.interaction-row--contraindicated {
+    border-left-color: #b71c1c;
+    background: #ffebee;
+}
+
+.interaction-row--major {
+    border-left-color: #e65100;
+    background: #fff3e0;
+}
+
+.interaction-row--moderate {
+    border-left-color: #f9a825;
+    background: #fffde7;
+}
+
+.interaction-row--minor {
+    border-left-color: #78909c;
+    background: #eceff1;
+}
+
+.interaction-row-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.severity-pill {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.severity-pill--contraindicated {
+    background: #b71c1c;
+    color: #fff;
+}
+
+.severity-pill--major {
+    background: #ef6c00;
+    color: #fff;
+}
+
+.severity-pill--moderate {
+    background: #f9a825;
+    color: #222;
+}
+
+.severity-pill--minor {
+    background: #78909c;
+    color: #fff;
+}
+
+.interaction-pair {
+    font-size: 0.9rem;
+}
+
+.interaction-message {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.4;
+}
+
+.interaction-disclaimer {
+    margin: 1rem 0 0;
+}
+
+.interaction-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.interaction-btn-secondary {
+    font: inherit;
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.interaction-btn-primary {
+    font: inherit;
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+    border: 1px solid #c62828;
+    border-radius: 4px;
+    background: #c62828;
+    color: #fff;
+    font-weight: 600;
+}
+
+.interaction-btn-primary:hover {
+    background: #b71c1c;
+}
+
+/* admin + audit (iteration 7) */
+.patient-status-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.75rem 0 1rem;
+}
+
+.visit-doctor-picker {
+    position: relative;
+    gap: 0.75rem;
+}
+
+.visit-doctor-picker label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.9rem;
+}
+
+.visit-doctor-picker input,
+.visit-doctor-picker select {
+    font: inherit;
+    border: 1px solid #ccc;
+    padding: 0.4rem 0.5rem;
+}
+
+.visit-doctor-options {
+    list-style: none;
+    margin: -0.25rem 0 0;
+    padding: 0.25rem 0;
+    border: 1px solid #d8d8d8;
+    border-radius: 4px;
+    background: #fff;
+    max-height: 14rem;
+    overflow-y: auto;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.visit-doctor-option {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.75rem;
+    border: none;
+    background: #fff;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.visit-doctor-option:hover {
+    background: #f5f5f5;
+}
+
+.patient-inactive-banner {
+    padding: 0.5rem 0.75rem;
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.btn-danger-text {
+    color: #b00020;
+}
+
+.admin-section {
+    margin-top: 1.5rem;
+}
+
+.admin-table-wrap,
+.audit-table-wrap {
+    overflow-x: auto;
+    margin-top: 0.5rem;
+}
+
+.admin-table,
+.audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+}
+
+.admin-table th,
+.admin-table td,
+.audit-table th,
+.audit-table td {
+    border: 1px solid #e0e0e0;
+    padding: 0.4rem 0.5rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+.admin-table thead,
+.audit-table thead {
+    background: #f5f5f5;
+}
+
+.admin-inline-input {
+    max-width: 10rem;
+    padding: 0.25rem 0.35rem;
+    font: inherit;
+}
+
+.audit-detail {
+    word-break: break-word;
+    max-width: 20rem;
+}
